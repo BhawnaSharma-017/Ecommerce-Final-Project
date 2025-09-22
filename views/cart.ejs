@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Your Cart</title>
+  <style>
+    body{
+      margin: 0%;
+      padding: 0%;
+      box-sizing: border-box;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    h2{
+      margin-bottom: 50px;
+    }
+    .cart-item {
+      border: 1px solid #ccc;
+      padding: 10px;
+      margin: 10px 0;
+    }
+    img {
+      height: 100px;
+      width: 100px;
+      object-fit: cover;
+    }
+    .total {
+      font-weight: bold;
+    }
+    .flash-message {
+      color: green;
+    }
+    .error-message {
+      color: red;
+    }
+    a{
+      border: 2px solid black;
+      color: black;
+      padding: 3.5px 5px;
+      border-radius: 7px;
+      background-color: #e7e7e7;
+    }
+  </style>
+</head>
+<body><div id="container">
+  <h2>Your Cart</h2>
+<div id="container">
+<div id="main">
+  <% if (flash) { %>
+    <div class="flash-message"><%= flash %></div>
+  <% } %>
+
+  <% if (message) { %>
+    <div class="error-message"><%= message %></div>
+  <% } %>
+
+  <% if (!cartItems || cartItems.length === 0) { %>
+    <p>Your cart is empty.</p>
+  <% } else { %>
+    <% let total = 0; %>
+    <% cartItems.forEach(item => { %>
+      <% total += item.productId.price * item.quantity; %>
+      <div class="cart-item">
+        <img src="<%= item.productId.image %>" alt="Product Image" />
+        <h4><%= item.productId.name %></h4>
+        <p>Price: ₹<%= item.productId.price %></p>
+        <!-- <p>Quantity: <%= item.quantity %></p> -->
+         <form action="/update-cart/<%= item._id %>" method="POST" style="margin-bottom: 10px;">
+          <label>Quantity:</label>
+          <input type="number" name="quantity" value="<%= item.quantity %>" min="1" required />
+          <button type="submit">Update</button>
+        </form>
+        <form action="/remove-from-cart/<%= item._id %>" method="GET">
+          <button type="submit">Remove</button>
+        </form>
+      </div>
+    <% }) %>
+    </div>
+    </div>
+    <div class="total">
+      Total: ₹<%= total %>
+    </div>
+
+    <form action="/checkout" method="GET" onclick="return alert('Purchased Successfully');">
+      <button type="submit">Purchase</button>
+    </form>
+  <% } %>
+
+  <br />
+  <a href="/user">Back to Dashboard</a> |
+  <a href="/logout">Logout</a>
+  </div>
+</body>
+</html>

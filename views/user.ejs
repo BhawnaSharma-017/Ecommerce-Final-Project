@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>User Dashboard</title>
+  <style>
+    body {
+      font-family: Arial;
+      padding: 20px;
+      background: #f0f0f0;
+    }
+    h1{
+      text-align: center;
+    }
+    .product {
+      border: 1px solid #ddd;
+      margin: 10px;
+      padding: 10px;
+      width: 250px;
+      height: 440px;
+      display: inline-block;
+      vertical-align: top;
+      box-sizing: border-box;
+      overflow: hidden;
+    }
+    .product img {
+       height: 150px;
+        width: 90%;
+        object-fit: cover;
+    }
+    .flash-message {
+      color: green;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    .pagination {
+      margin-top: 20px;
+      text-align: center;
+    }
+
+    .pagination a {
+      margin: 0 5px;
+      padding: 5px 10px;
+      text-decoration: none;
+      background: #ddd;
+      color: black;
+    }
+
+    .pagination a.active {
+      font-weight: bold;
+      background-color: #bbb;
+    }
+    a{
+      border: 2px solid black;
+      padding: 3px 6px;
+      margin: 10px;
+      color: black;
+      border-radius: 9px;
+      background-color: #bbb;
+    }
+  </style>
+</head>
+<body>
+  <h1>Welcome, <%= user.name %></h1><br>
+  <% if (flash) { %>
+    <div class="flash-message"><%= flash %></div>
+  <% } %>
+
+  <div id="links">
+    <a href="/cart">View Cart</a> 
+    <a href="/logout">Logout</a>
+  </div>
+
+  <h2>Products</h2>
+  <% products.forEach(product => { %>
+    <div class="product">
+       <% if (product.image) { %>
+        <img src="<%= product.image %>" alt="Product Image" />
+      <% } %>
+      <h3><%= product.name %></h3>
+      <p><strong>Price:</strong> ₹<%= product.price %></p>
+      <p><strong>Available:</strong> <%= product.quantity %></p>
+      <p><%= product.description %></p>
+      <!-- <% if (product.image) { %>
+        <img src="<%= product.image %>" alt="Product Image" />
+      <% } %> -->
+      <form action="/add-to-cart/<%= product._id %>" method="POST" style="margin-top: 10px;">
+        <input type="number" name="quantity" min="1" max="<%= product.quantity %>" value="1" required>
+        <button type="submit">Add to Cart</button>
+      </form>
+
+    </div>
+  <% }) %>
+
+  <div class="pagination">
+  <% if (currentPage > 1) { %>
+    <a href="/user?page=<%= currentPage - 1 %>">Previous</a>
+  <% } %>
+
+  <% if (currentPage < totalPages) { %>
+    <a href="/user?page=<%= currentPage + 1 %>">Next</a>
+  <% } %>
+</div>
+</body>
+</html>
